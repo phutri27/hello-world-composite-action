@@ -14,3 +14,6 @@ jobs:
         shell: bash
         env:
           RANDOM_NUMBER: ${{ steps.foo.outputs.random-number }}
+      - run: echo random-word "$RANDOM_WORD"
+        env:
+          RANDOM_WORD: ${{ steps.foo.outputs.random-word }}

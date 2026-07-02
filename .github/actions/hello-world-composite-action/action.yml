@@ -9,6 +9,10 @@ outputs:
   random-number:
     description: "Random number"
     value: ${{ steps.random-number-generator.outputs.random-number }}
+  random-word:
+    description: "Random word"
+    value: ${{ steps.random-word.outputs.random-word }}
+
 runs:
   using: "composite"
   steps:
@@ -28,6 +32,10 @@ runs:
       shell: bash
       env:
         GITHUB_ACTION_PATH: ${{ github.action_path }}
+    
+    - name: generate random word
+      id: random-word
+      run: echo "random-word=${echo oc cut}" >> $GITHUB_OUTPUT
 
     - name: Run goodbye.sh
       run: goodbye.sh
