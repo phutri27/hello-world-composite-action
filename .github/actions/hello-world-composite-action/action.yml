@@ -35,7 +35,8 @@ runs:
     
     - name: generate random word
       id: random-word
-      run: echo "random-word=${echo oc cut}" >> $GITHUB_OUTPUT
+      run: echo "random-word=${echo "oc cut"}" >> $GITHUB_OUTPUT
+      shell: bash
 
     - name: Run goodbye.sh
       run: goodbye.sh
